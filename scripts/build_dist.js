@@ -9,6 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { ensureGaOptOut } = require('./ga.js');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -78,6 +79,15 @@ function build() {
       else if (name.endsWith('.html')) htmlFiles.push(p);
     }
   })(DIST);
+
+  // Owner GA opt-out (?notrack=1) on every published page that loads GA.
+  let optOutPages = 0;
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const out = ensureGaOptOut(html);
+    if (out !== html) { fs.writeFileSync(file, out, 'utf8'); optOutPages++; }
+  }
+  console.log('GA opt-out (?notrack=1) added to ' + optOutPages + ' pages.');
 
   const notWhitelisted = new Set();
   const brokenEverywhere = new Set();
