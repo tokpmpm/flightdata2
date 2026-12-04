@@ -8,7 +8,7 @@ description: flightdata2 每週 SEO 閉環：技術稽核 → 讀 GSC／GA4 → 
 方法：seo-coach 閉環（https://github.com/akseolabs-seo/seo-coach）。改前記錄基準並確認索引 → 讀查詢／SERP／承接頁 → 一次只做一項低風險、可回復的修改 → 2–4 週後用同長度窗口比較 → 保留／回復／重測。每個判斷都要標證據來源；健康也是結果。
 
 ## 節奏
-- **每週一次**（建議週一）。GSC 有 2–3 天延遲，日期以 GSC 顯示的區間為準。
+- **每週一次**（週一）。週二到週日由 `seo-daily-report` 出日報，週報負責彙整、做決定與實驗。GSC 有 2–3 天延遲，日期以 GSC 顯示的區間為準。
 - 每月 CAA 發布、正式站上線後的那一週，加看月報頁是否被索引。
 - 每個實驗：上線後 **2 週初看**、**4 週結論**，都用 28 天 vs 前 28 天。
 
@@ -56,6 +56,14 @@ await new Promise(r=>setTimeout(r,2500));
 把原始表格存成 `seo/snapshots/<YYYY-MM-DD>/{gsc-queries-28d,gsc-pages-28d,gsc-queries-7d,ga4-channels,ga4-pages}.tsv`。**snapshots 已 gitignore**（repo 是公開的，原始查詢數據不提交），紀錄裡只放摘要與實驗目標頁的數字。
 
 若使用者未登入或頁面要求登入：停下，請使用者在瀏覽器窗格登入，紀錄標「GSC／GA4 待提供」，其他步驟照跑。
+
+### 2b. GEO／AIEO 週檢查 → agent `geo-aieo-reviewer`
+- 主對話用內建瀏覽器讀 GSC「生成式 AI 功能」報表，交給 agent 做每週檢查（答案可引用性、AI 引用抽查）。
+
+### 2c. 收整一週日報
+- 讀本機 `/Users/pmpmpm/Antigravity/flightdata2-seo-log/daily/` 上週二到週日的日報與 `backlog.md`。
+- 週報「細節」加一節「本週日報摘要」：異常、已提出的建議與使用者的決定。
+- 把 `backlog.md` 複製成 repo 的 `seo/backlog.md`，隨週報 PR 一起提交。行動卡要問使用者的，優先從 backlog 裡「待決定」且「可以現在做」的建議挑。
 
 ### 3. 回看進行中實驗
 對每個 `running` 實驗：到期（≥ 2 週）就用同長度窗口比較目標頁與目標查詢，寫入紀錄；到 4 週給結論：
